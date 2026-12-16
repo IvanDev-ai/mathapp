@@ -1,0 +1,101 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>Duelo Mental: Catacumbas</title><style>
+*{box-sizing:border-box}
+:root{
+  --bg:#0d0f0d;
+  --stone:#1a1d18;
+  --stone-2:#22271f;
+  --stone-3:#2d3329;
+  --moss:#7e8f54;
+  --moss-2:#a8c06a;
+  --bone:#e6dfc8;
+  --bone-dim:#b8b29e;
+  --gold:#d5ad5b;
+  --danger:#b65f57;
+  --shadow:#000;
+  --line:#49523d;
+  --panel:#171914;
+  --panel-2:#20241d;
+  --ok:#b7d97c;
+}
+html{background:var(--bg);color:var(--bone);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;padding:max(14px,env(safe-area-inset-top)) 0 max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;
+background:
+radial-gradient(circle at 50% 100%,rgba(81,97,56,.34),transparent 30%),
+linear-gradient(180deg,rgba(31,37,29,.55),rgba(9,10,9,0) 20%),
+repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 2px,transparent 2px 48px),
+linear-gradient(180deg,#0f120f 0%,#090a09 100%);
+}
+button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--moss-2);outline-offset:2px}
+[hidden]{display:none!important}
+header{width:min(92%,440px);display:flex;justify-content:space-between;align-items:center}
+.round{width:48px;height:48px;border-radius:14px;background:linear-gradient(180deg,#2a2f27,#1d211b);border:1px solid #5b6650;box-shadow:0 3px 0 #0d0f0c,inset 0 1px 0 rgba(255,255,255,.06);font-size:28px;display:grid;place-items:center;line-height:1}
+.round:active{transform:translateY(1px);box-shadow:0 2px 0 #0d0f0c}
+.round svg{width:24px;height:24px}
+#modeLabel{visibility:hidden}
+main{width:min(90%,440px);margin:auto 0 0;padding:18px 0 0}
+.arena{position:relative;background:linear-gradient(180deg,#171915,#10120f);border:1px solid #56614a;border-radius:14px;padding:18px;display:grid;gap:0;box-shadow:0 0 0 2px #23281f,inset 0 0 0 1px rgba(255,255,255,.03),0 16px 30px rgba(0,0,0,.28)}
+.arena:before,.arena:after{content:"";position:absolute;width:18px;height:18px;border:2px solid #718055;opacity:.7}
+.arena:before{left:8px;top:8px;border-right:0;border-bottom:0}
+.arena:after{right:8px;bottom:8px;border-left:0;border-top:0}
+.panel{background:linear-gradient(180deg,#242920,#1d211a);border:1px solid #5b6550;border-radius:10px;padding:12px;display:grid;gap:12px;align-content:space-between;box-shadow:inset 0 0 0 1px rgba(255,255,255,.02)}
+.rival{transform:scaleY(-1);opacity:.72;background:linear-gradient(180deg,#2a2b29,#1c1c1a);border-color:#5a4b48}
+.player{background:linear-gradient(180deg,#343a2d,#242a1f);border-color:#758263;position:relative}
+.equation{display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(24px,8vw,42px);font-weight:800;letter-spacing:-1.2px;white-space:nowrap;min-height:54px;text-shadow:0 1px 0 #000}
+.blank{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:50px;padding:4px 8px;border:2px solid var(--ok);border-radius:8px;background:#20251d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.rival .blank{border-color:var(--danger);background:#2a2626}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.choices button{min-height:62px;padding:8px 2px;border-radius:9px;background:linear-gradient(180deg,#4a5145,#394037);border:1px solid #6c7662;box-shadow:0 3px 0 #1b1f19,inset 0 1px 0 rgba(255,255,255,.05);font-size:clamp(18px,5vw,24px);font-weight:700;transition:transform .12s,filter .12s,background-color .12s}
+.rival .choices button{background:linear-gradient(180deg,#454545,#333);border-color:#656565;box-shadow:0 3px 0 #191919}
+.choices button:active{transform:translateY(2px) scale(.985);box-shadow:0 1px 0 #1b1f19;filter:brightness(1.05)}
+.dots{display:flex;justify-content:center;gap:7px;margin:14px 0 12px}
+.dot{width:8px;height:8px;border-radius:2px;background:#31352d;border:1px solid #555d4f}
+.dot.on{background:var(--ok);border-color:#d7eab3;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.dot.ai{background:#d18d86;border-color:#e0aca6}
+.center{text-align:center}
+.center h1{font-size:18px;margin:0 0 8px;color:var(--bone)}
+.muted{color:var(--bone-dim);font-size:15px;line-height:1.35}
+.center .muted{font-size:15px}
+.hearts{color:#d98f87;letter-spacing:4px;font-size:15px;line-height:1;margin-top:12px}
+.footer{margin-top:14px;display:flex;justify-content:space-between;align-items:center;background:#10120f;border:1px solid #3d4337;border-radius:10px;padding:12px 14px;color:#b6b29f;font-size:12px;gap:10px}
+#previewNote{font-size:11px;color:#8e9386;text-align:center;margin:10px 0 0}
+.primary,.secondary{width:100%;font-weight:800;padding:14px;border-radius:10px}
+.primary{background:linear-gradient(180deg,#b2cb75,#8fa95c);color:#172010;box-shadow:0 3px 0 #4a5534}
+.secondary{background:linear-gradient(180deg,#353a31,#262a23);border:1px solid #56614a;color:var(--bone);margin-top:8px;box-shadow:0 3px 0 #11130f}
+dialog{width:min(calc(100% - 32px),420px);border:1px solid #5c6650;background:linear-gradient(180deg,#171914,#10120f);color:var(--bone);border-radius:14px;padding:20px;max-height:90dvh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+dialog::backdrop{background:#000b}
+dialog h2{margin:0 0 18px;font-size:21px}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{color:#adb49f;margin-bottom:8px;font-size:13px}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.options.three{grid-template-columns:repeat(3,1fr)}
+label{display:flex;align-items:center;gap:6px;background:#23271f;border:1px solid #41483a;border-radius:9px;padding:12px 8px;font-size:13px}
+input{accent-color:#aeca6e}
+#feedback{min-height:18px;text-align:center;font-size:13px;color:#d9f3a5;margin-top:8px}
+#feedback.bad{color:#efb0aa}
+.result{text-align:center;padding:22px 0}
+.result h2{font-size:28px;margin:0 0 8px}
+#clockInfo{display:flex;justify-content:space-between;font-size:12px;color:#c4cbb8;font-variant-numeric:tabular-nums;margin-top:12px}
+#combo{color:#d8ea92;font-weight:800}
+#clock{height:12px;border-radius:4px;background:#0f110e;border:1px solid #4f5844;overflow:hidden;position:relative;box-shadow:inset 0 1px 2px rgba(0,0,0,.55)}
+#clockFill{height:100%;width:100%;transform-origin:left center;background:linear-gradient(90deg,#b65f57 0%,#d5ad5b 38%,#a8c06a 70%,#77a88f 100%)}
+.infinite .panel{min-height:185px}
+.infinite #feedback{margin-top:2px}
+.player.fx-good{animation:good .22s ease-out}
+.player.fx-bad{animation:bad .22s ease-out}
+.player.fx-combo{animation:combo .30s ease-out}
+.result:not([hidden]){animation:reveal .24s ease-out}
+.player .burst{pointer-events:none;position:absolute;left:0;right:0;top:4px;text-align:center;color:#dce9a0;font-weight:900;font-size:13px;letter-spacing:.6px;animation:burst .46s ease-out both;text-shadow:0 1px 0 #000}
+.eco *:not(#clockFill){animation:none!important;transition:none!important}
+.eco body,.eco{background:#000}
+.eco .arena,.eco .panel,.eco .footer{box-shadow:none}
+@keyframes good{0%{transform:scale(.99)}50%{transform:scale(1.018)}100%{transform:scale(1)}}
+@keyframes bad{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}100%{transform:translateX(0)}}
+@keyframes combo{0%{transform:scale(.985)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes burst{0%{opacity:0;transform:translateY(8px) scale(.92)}25%{opacity:1;transform:translateY(-2px) scale(1.06)}100%{opacity:0;transform:translateY(-18px)}}
+@media(max-height:740px){main{margin:auto 0;padding-top:8px}.arena{padding:14px}.panel{min-height:132px;padding:10px;gap:8px}.choices button{min-height:48px}.dots{margin:10px 0 8px}.equation{min-height:44px;font-size:clamp(22px,7.2vw,34px)}.blank{min-height:40px;min-width:40px}.footer{padding:10px 11px;margin-top:10px}.center .muted{font-size:14px}.infinite .panel{min-height:156px}}
+@media(min-height:850px){main{margin:auto 0 12px}.infinite .panel,.panel{min-height:188px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><header><button class="round" id="reset" aria-label="Reiniciar">×</button><span class="muted" id="modeLabel">Duelo Mental</span><button class="round" id="settings" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h5m5 0h8M3 12h10m5 0h3M3 18h5m5 0h8"/><rect x="8" y="4" width="5" height="4" rx="2"/><rect x="13" y="10" width="5" height="4" rx="2"/><rect x="8" y="16" width="5" height="4" rx="2"/></svg></button></header><main><section class="arena" id="arena"><div id="opponent"><div class="panel rival"><div class="equation" id="aiEq">7 + 7 = <span class="blank">16</span></div><div class="choices" id="aiChoices"><button disabled>14</button><button disabled>13</button><button disabled>16</button></div></div></div><div id="aiDots" class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><div class="center"><h1 id="headline">Tú vs. IA</h1><div class="muted" id="subtitle">Resuelve 5 operaciones antes que la IA.</div></div><div id="dots" class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><div class="panel player"><div class="equation" id="eq">10 + 5 = <span class="blank">&nbsp;</span></div><div class="choices" id="choices"><button disabled>19</button><button disabled>12</button><button disabled>15</button></div></div><div id="clockInfo" hidden><span id="clockLabel">Tiempo por operación</span><span id="combo">Racha: 0</span></div><div id="clock" hidden role="progressbar" aria-label="Tiempo restante"><div id="clockFill"></div></div><div id="feedback" role="status" aria-live="polite"></div><div class="center hearts" id="hearts">♥♥♥</div></section><section id="result" class="result" hidden><h2 id="resultTitle"></h2><p id="resultText" class="muted"></p><button class="primary" id="again">Otra partida</button><button class="secondary" id="resultSettings">Ajustes</button></section><div class="footer"><span id="score">Aciertos: 0 · Fallos: 0</span><span id="record">Victorias: 0</span></div><p id="previewNote">Vista previa estática. Abre la web instalada en Safari para jugar.</p></main><dialog id="config"><form id="form"><h2>Ajustes de la mazmorra</h2><fieldset><legend>Operaciones (puedes combinar)</legend><div class="options"><label><input type="checkbox" name="op" value="+"> Suma</label><label><input type="checkbox" name="op" value="−"> Resta</label><label><input type="checkbox" name="op" value="×"> Multiplicación</label><label><input type="checkbox" name="op" value="÷"> División</label></div></fieldset><fieldset><legend>Dificultad</legend><div class="options three"><label><input type="radio" name="level" value="0"> Fácil</label><label><input type="radio" name="level" value="1"> Medio</label><label><input type="radio" name="level" value="2"> Difícil</label></div></fieldset><fieldset><legend>Modo de juego</legend><div class="options"><label><input type="radio" name="mode" value="duel"> Yo vs. IA</label><label><input type="radio" name="mode" value="infinite"> Infinito</label></div></fieldset><p class="muted">Duelo: 5 aciertos para ganar y 3 vidas. Infinito: sin rival, cada sala tiene su propio tiempo. Fácil: 10 s · Medio: 7 s · Difícil: 5 s.</p><label><input type="checkbox" name="eco"> Ahorro extremo (sin efectos decorativos)</label><p id="configError" role="alert" class="muted"></p><button class="primary" type="submit">Entrar en la mazmorra</button><button class="secondary" type="button" id="cancel">Volver</button></form></dialog><script>
+'use strict';const $=id=>document.getElementById(id);const all=['+','−','×','÷'];function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}let cfg=read('dm-config',{ops:all,level:0,mode:'duel'});if(!Array.isArray(cfg.ops)||!cfg.ops.length||!cfg.ops.every(x=>all.includes(x))||![0,1,2].includes(cfg.level)||!['duel','infinite'].includes(cfg.mode))cfg={ops:all,level:0,mode:'duel'};let clockAnim=null,remaining=0,deadline=0,fxTimer=null;const limit=()=>[10000,7000,5000][cfg.level];let wins=read('dm-wins',0),best=read('dm-best',0),correct=0,errors=0,streak=0,ai=0,lives=3,q,aq,timer=null,active=false,started=false;const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));function question(){let op=cfg.ops[rand(0,cfg.ops.length-1)],l=cfg.level,a,b,n;if(op==='+'||op==='−'){let max=[12,60,250][l];a=rand(2,max);b=rand(2,max);if(op==='−'&&a<b)[a,b]=[b,a];n=op==='+'?a+b:a-b}else{let max=[10,12,25][l];a=rand(l===2?11:2,max);b=rand(2,max);n=a*b;if(op==='÷'){[a,n]=[n,a]}}let opts=new Set([n]);while(opts.size<3){let delta=rand(1,[5,12,30][l]);let candidate=n+(Math.random()<.5?-delta:delta);if(candidate>=0)opts.add(candidate)}let arr=[...opts].map(x=>Math.max(0,x));if(new Set(arr).size<3)return question();for(let i=2;i>0;i--){let j=rand(0,i);[arr[i],arr[j]]=[arr[j],arr[i]]}return{a,b,op,n,arr}}function showQuestion(item,eq,choices,isAI=false){$(eq).textContent=`${item.a} ${item.op} ${item.b} =`;let box=document.createElement('span');box.className='blank';box.textContent=isAI?item.n:' ';if(isAI)box.style.borderColor='#b35b66';$(eq).append(box);$(choices).replaceChildren(...item.arr.map(v=>{let b=document.createElement('button');b.textContent=v;b.disabled=isAI;if(!isAI)b.onclick=()=>answer(v);return b}))}function dots(id,n,isAI=false){$(id).replaceChildren(...Array.from({length:5},(_,i)=>{let d=document.createElement('span');d.className='dot'+(i<n?(isAI?' ai':' on'):'');return d}))}function status(){dots('dots',correct);dots('aiDots',ai,true);$('hearts').textContent='♥'.repeat(lives)+'♡'.repeat(3-lives);$('score').textContent=`Aciertos: ${correct} · Fallos: ${errors}`;$('record').textContent=cfg.mode==='duel'?`Victorias: ${wins}`:`Mejor racha: ${best}`}function stop(){clearTimeout(timer);timer=null;if(deadline){remaining=Math.max(0,deadline-performance.now());deadline=0}if(clockAnim){clockAnim.pause()}}function clearClock(){stop();if(clockAnim){clockAnim.cancel();clockAnim=null}remaining=0;deadline=0}function resetClock(){clearClock();remaining=limit();$('clockFill').style.transform='scaleX(1)';schedule()}function timeUp(){deadline=0;remaining=0;timer=null;if(clockAnim){clockAnim.cancel();clockAnim=null}$('clockFill').style.transform='scaleX(0)';finish(false,'Se ha agotado el tiempo.')}function runClock(){if(remaining<=0){timeUp();return}deadline=performance.now()+remaining;let fill=$('clockFill');if(clockAnim)clockAnim.cancel();let fraction=remaining/limit();fill.style.transform=`scaleX(${fraction})`;if(fill.animate){clockAnim=fill.animate([{transform:`scaleX(${fraction})`},{transform:'scaleX(0)'}],{duration:remaining,easing:'linear',fill:'forwards'})}timer=setTimeout(timeUp,remaining)}function effect(ok){if(cfg.eco||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let panel=document.querySelector('.player');clearTimeout(fxTimer);panel.classList.remove('fx-good','fx-bad','fx-combo');panel.querySelector('.burst')?.remove();let cls=ok?(streak%5===0?'fx-combo':'fx-good'):'fx-bad';panel.classList.add(cls);if(ok&&streak%5===0){let b=document.createElement('span');b.className='burst';b.textContent=`¡RACHA ×${streak}!`;panel.append(b)}fxTimer=setTimeout(()=>{panel.classList.remove(cls);panel.querySelector('.burst')?.remove()},500)}function schedule(){stop();if(!active||document.hidden||$('config').open)return;if(cfg.mode==='infinite'){if(started)runClock();return}if(!started)return;timer=setTimeout(()=>{timer=null;if(!active||document.hidden||$('config').open)return;ai++;status();if(ai>=5){finish(false,'La IA llegó a cinco aciertos.');return}aq=question();showQuestion(aq,'aiEq','aiChoices',true);schedule()},rand(...[[3200,4800],[2600,3900],[2200,3400]][cfg.level]))}function start(){clearClock();document.body.classList.toggle('eco',!!cfg.eco);correct=errors=streak=ai=0;lives=3;active=true;started=false;let duel=cfg.mode==='duel';$('arena').classList.toggle('infinite',!duel);$('arena').hidden=false;$('result').hidden=true;for(let id of ['opponent','aiDots','dots','hearts'])$(id).hidden=!duel;$('clock').hidden=$('clockInfo').hidden=duel;$('clockLabel').textContent=`${limit()/1000} s por sala`; $('combo').textContent='Racha: 0';$('clockFill').style.transform='scaleX(1)';$('headline').textContent=duel?'Duelo en la cripta':'Expedición infinita';$('subtitle').textContent=duel?'Derrota al rival antes de perder tus 3 vidas.':'Cada sala es una operación. Si se agota el tiempo, termina la expedición.' ;$('modeLabel').textContent=['Fácil','Medio','Difícil'][cfg.level];$('feedback').textContent='';q=question();showQuestion(q,'eq','choices');if(duel){aq=question();showQuestion(aq,'aiEq','aiChoices',true)}status();if(!duel){started=true;resetClock()}else schedule()}function answer(v){if(!active||$('config').open||document.hidden)return;if(cfg.mode==='infinite'&&deadline&&performance.now()>=deadline){timeUp();return}if(!started){started=true;schedule()}let ok=v===q.n;if(ok){correct++;streak++;if(cfg.mode==='infinite'&&streak>best){best=streak;save('dm-best',best)}}else{errors++;streak=0;if(cfg.mode==='duel')lives--}$('feedback').className=ok?'':'bad';$('feedback').textContent=ok?'¡Correcto!':`La respuesta era ${q.n}`;status();$('combo').textContent=`Racha: ${streak}`;effect(ok);if(cfg.mode==='duel'&&(correct>=5||lives===0)){finish(correct>=5,lives===0?'Has agotado tus tres vidas.':'Has llegado a cinco aciertos.');return}q=question();showQuestion(q,'eq','choices');if(cfg.mode==='infinite')resetClock()}function finish(win,msg){active=false;clearClock();if(win){wins++;save('dm-wins',wins)}status();$('arena').hidden=true;$('result').hidden=false;$('resultTitle').textContent=win?'¡Has ganado!':cfg.mode==='infinite'?'¡Tiempo agotado!':'Fin del duelo';$('resultText').textContent=`${msg} Aciertos: ${correct} · ${cfg.mode==='duel'?`IA: ${ai} · `:''}Fallos: ${errors}.`}function settings(){stop();let f=$('form');for(let el of f.elements){if(el.name==='eco')el.checked=!!cfg.eco;if(el.name==='op')el.checked=cfg.ops.includes(el.value);if(el.name==='level')el.checked=Number(el.value)===cfg.level;if(el.name==='mode')el.checked=el.value===cfg.mode}$('configError').textContent='';$('config').showModal()}$('settings').onclick=$('resultSettings').onclick=settings;$('again').onclick=$('reset').onclick=start;$('cancel').onclick=()=>$('config').close();$('config').addEventListener('close',schedule);$('form').onsubmit=e=>{e.preventDefault();let fd=new FormData(e.target),ops=fd.getAll('op');if(!ops.length){$('configError').textContent='Elige al menos una operación.';return}cfg={ops,level:Number(fd.get('level')),mode:fd.get('mode'),eco:fd.has('eco')};save('dm-config',cfg);$('config').close();start()};document.addEventListener('visibilitychange',()=>document.hidden?stop():schedule());window.addEventListener('pagehide',stop);window.addEventListener('pageshow',schedule);start();$('previewNote').hidden=true;if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
